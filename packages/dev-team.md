@@ -546,8 +546,8 @@ skills:
         Before running a CLI search, check whether a well-known skill already exists for the domain. Skills published by official product teams are usually the most battle-tested options.
 
         For example, top skills for web development include:
-        - `vercel-labs/agent-skills` — React, Next.js, web design (100K+ installs each)
-        - `anthropics/skills` — Frontend design, document processing (100K+ installs)
+        - React, Next.js, and web design skills from official product teams (100K+ installs each)
+        - Frontend design and document processing skills from official product teams (100K+ installs)
 
         ### Step 3: Search for Skills
 
@@ -568,7 +568,7 @@ skills:
         **Do not recommend a skill based solely on search results.** Always verify:
 
         1. **Install count** — Prefer skills with 1K+ installs. Be cautious with anything under 100.
-        2. **Source reputation** — Official sources (`vercel-labs`, `anthropics`, `microsoft`) are more trustworthy than unknown authors.
+        2. **Source reputation** — Official product teams are more trustworthy than unknown authors.
         3. **GitHub stars** — Check the source repository. A skill from a repo with <100 stars should be treated with skepticism.
 
         ### Step 5: Present Options to the User
@@ -612,7 +612,7 @@ skills:
 
         1. **Use specific keywords**: "react testing" is better than just "testing"
         2. **Try alternative terms**: If "deploy" doesn't work, try "deployment" or "ci-cd"
-        3. **Check popular sources**: Many skills come from `vercel-labs/agent-skills` or `ComposioHQ/awesome-claude-skills`
+        3. **Check popular sources**: Many skills come from well-known community collections
 
         ## When No Skills Are Found
 
@@ -2336,46 +2336,201 @@ skills:
 
         # Web Interface Guidelines
 
-        Review files for compliance with Web Interface Guidelines.
+        Review files for compliance with the Web Interface Guidelines in this skill.
 
         ## How It Works
 
-        1. Read the bundled guidelines at [references/command.md](references/command.md)
-        2. Read the specified files (or prompt user for files/pattern)
-        3. Check against all rules in the guidelines
-        4. Output findings in the terse `file:line` format
+        1. Read the specified files (or prompt the user for files/a pattern)
+        2. Check them against the rules below
+        3. Output findings in the terse `file:line` format
 
-        ## Guidelines Source
+        ## Rules
 
-        The rules are bundled with this skill in the [references/command.md](references/command.md) file. Read that file before each review. Do not fetch rules from the network.
+        ### Accessibility
 
-        The snapshot is pinned to a specific upstream commit:
+        - Icon-only buttons need `aria-label`
+        - Form controls need a `<label>` or `aria-label`
+        - Interactive elements need keyboard handlers (`onKeyDown`/`onKeyUp`)
+        - Use `<button>` for actions and `<a>`/`<Link>` for navigation (not `<div onClick>`)
+        - Images need `alt` (or `alt=""` if decorative)
+        - Decorative icons need `aria-hidden="true"`
+        - Async updates (toasts, validation) need `aria-live="polite"`
+        - Use semantic HTML (`<button>`, `<a>`, `<nav>`, `<main>`) before ARIA
+        - Keep headings hierarchical (`<h1>`–`<h6>`); include a skip link for main content
+        - Add `scroll-margin-top` on heading anchors
+        - Meaningful media needs captions, transcripts, or descriptions as applicable
+        - Media controls need keyboard support; hide decorative media from assistive tech
 
-        Source: https://github.com/vercel-labs/web-interface-guidelines/blob/434b7f91364665f2f733b310ec54809bf8f37937/command.md
+        ### Focus States
 
-        SHA-256: `d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234`
+        - Interactive elements need visible focus: `focus-visible:ring-*` or equivalent
+        - Never `outline-none` / `outline: none` without a focus replacement
+        - Use `:focus-visible` over `:focus` (avoid focus ring on click)
+        - Group focus with `:focus-within` for compound controls
+        - Sticky headers/footers/overlays must not cover the focused element
 
-        The file contains all the rules and output format instructions.
-        Where it says `$ARGUMENTS`, use the files or pattern the user asked to review.
+        ### Forms
 
-        ## Updating the Guidelines
+        - Inputs need `autocomplete` and meaningful `name`
+        - Use correct `type` (`email`, `tel`, `url`, `number`) and `inputmode`
+        - Never block paste (`onPaste` + `preventDefault`)
+        - Labels clickable (`htmlFor` or wrapping control)
+        - Disable spellcheck on emails, codes, usernames (`spellCheck={false}`)
+        - Checkboxes/radios: label and control share a single hit target (no dead zones)
+        - Submit button stays enabled until the request starts; show a spinner during the request
+        - Errors inline next to fields; focus the first error on submit
+        - Placeholders end with `…` and show an example pattern
+        - `autocomplete="off"` on non-auth fields to avoid password manager triggers
+        - Warn before navigation with unsaved changes (`beforeunload` or router guard)
 
-        To update the snapshot to a newer upstream version:
+        ### Animation
 
-        1. Get the latest commit SHA: `gh api repos/vercel-labs/web-interface-guidelines/commits/main --jq .sha`
-        2. Download it: `curl -fsSL https://raw.githubusercontent.com/vercel-labs/web-interface-guidelines/<SHA>/command.md -o references/command.md`
-        3. Review the changes, then update the Source URL and SHA-256 above (`shasum -a 256 references/command.md`)
-        4. Regenerate `skills/web-design-guidelines.zip` so it matches the updated folder
+        - Honor `prefers-reduced-motion` (provide a reduced variant or disable)
+        - Animate `transform`/`opacity` only (compositor-friendly)
+        - Never `transition: all`; list properties explicitly
+        - Set the correct `transform-origin`
+        - SVG: transforms on a `<g>` wrapper with `transform-box: fill-box; transform-origin: center`
+        - Animations interruptible; respond to user input mid-animation
+        - Autoplay motion over 5 seconds alongside other content needs pause, stop, or hide controls
+        - Muted decorative loops must stop under `prefers-reduced-motion`
+
+        ### Typography
+
+        - Use `…` not `...`
+        - Curly quotes `“` `”` not straight `"`
+        - Non-breaking spaces for units, shortcuts and brand names (`10 MB`, `⌘ K`)
+        - Loading states end with `…`: `"Loading…"`, `"Saving…"`
+        - `font-variant-numeric: tabular-nums` for number columns/comparisons
+        - Use `text-wrap: balance` or `text-pretty` on headings (prevents widows)
+
+        ### Content Handling
+
+        - Text containers handle long content: `truncate`, `line-clamp-*`, or `break-words`
+        - Flex children need `min-w-0` to allow text truncation
+        - Handle empty states; do not render broken UI for empty strings/arrays
+        - User-generated content: anticipate short, average, and very long inputs
+
+        ### Images
+
+        - `<img>` needs explicit `width` and `height` (prevents layout shift)
+        - Below-fold images: `loading="lazy"`
+        - Above-fold critical images: `priority` or `fetchpriority="high"`
+
+        ### Performance
+
+        - Large lists (over 50 items): virtualize (`virtua`, `content-visibility: auto`)
+        - No layout reads in render (`getBoundingClientRect`, `offsetHeight`, `offsetWidth`, `scrollTop`)
+        - Batch DOM reads/writes; avoid interleaving
+        - Prefer uncontrolled inputs; controlled inputs must be cheap per keystroke
+        - Add `<link rel="preconnect">` for CDN/asset domains
+        - Critical fonts: `font-display: swap`
+        - Prefer `<video>` over animated GIF; provide a still alternative
+        - Short non-essential loops: Safari H.264 MP4 `<source>`, `prefers-reduced-motion` media condition and still fallback
+
+        ### Navigation and State
+
+        - URL reflects state: filters, tabs, pagination and expanded panels in query params
+        - Links use `<a>`/`<Link>` (Cmd/Ctrl+click and middle-click support)
+        - Deep-link all stateful UI (if using `useState`, consider syncing state to the URL)
+        - Destructive actions need a confirmation modal or undo window, never immediate
+
+        ### Touch and Interaction
+
+        - `touch-action: manipulation` (prevents double-tap zoom delay)
+        - `-webkit-tap-highlight-color` set intentionally
+        - `overscroll-behavior: contain` in modals/drawers/sheets
+        - Page rubber-band suppression: `overscroll-behavior: none` on `<body>` inside `@media (pointer: fine)`; keep coarse-pointer defaults for pull-to-refresh
+        - During drag: disable text selection and set `inert` on dragged elements
+        - Drag/swipe/pinch/path gestures need tap/click and keyboard alternatives unless essential
+        - `autoFocus` sparingly: desktop only, single primary input; avoid on mobile
+
+        ### Safe Areas and Layout
+
+        - Full-bleed layouts need `env(safe-area-inset-*)` for notches
+        - Avoid unwanted scrollbars: `overflow-x-hidden` on containers and fix content overflow
+        - Prefer flex/grid over JS measurement for layout
+
+        ### Dark Mode and Theming
+
+        - `color-scheme: dark` on `<html>` for dark themes (fixes scrollbar and inputs)
+        - `<meta name="theme-color">` matches the page background
+        - Native inputs: explicit `background-color` and `color` (Windows dark mode)
+
+        ### Locale and i18n
+
+        - Dates/times: use `Intl.DateTimeFormat`, not hardcoded formats
+        - Numbers/currency: use `Intl.NumberFormat`, not hardcoded formats
+        - Detect language via `Accept-Language` / `navigator.languages`, not IP
+        - Brand names, code tokens and identifiers: wrap with `translate="no"` to prevent garbled auto-translation
+
+        ### Hydration Safety
+
+        - Inputs with `value` need `onChange` (or use `defaultValue` for uncontrolled)
+        - Date/time rendering: guard against hydration mismatch (server vs client)
+        - `suppressHydrationWarning` only where truly needed
+
+        ### Hover and Interactive States
+
+        - Buttons and links need a `hover:` state (visual feedback)
+        - Interactive states increase contrast: hover/active/focus more prominent than the rest
+
+        ### Content and Copy
+
+        - Active voice: "Install the CLI", not "The CLI will be installed"
+        - Title Case for headings and buttons (Chicago style)
+        - Numerals for counts: "8 deployments", not "eight"
+        - Specific button labels: "Save API Key", not "Continue"
+        - Error messages include a fix or next step, not just the problem
+        - Second person; avoid first person
+        - Use `&` over "and" where space is constrained
+
+        ### Anti-patterns to Flag
+
+        - `user-scalable=no` or `maximum-scale=1` disabling zoom
+        - `onPaste` with `preventDefault`
+        - `transition: all`
+        - `outline-none` without a `focus-visible` replacement
+        - Inline `onClick` navigation without a link
+        - `<div>` or `<span>` with click handlers (should be `<button>`)
+        - Images without dimensions
+        - Large arrays mapped without virtualization
+        - Form inputs without labels
+        - Icon buttons without `aria-label`
+        - Hardcoded date/number formats (use `Intl.*`)
+        - `autoFocus` without clear justification
+        - Animated GIF when compressed video is suitable
+        - Gesture-only action without a tap/click and keyboard alternative
+
+        ## Output Format
+
+        Group by file. Use the `file:line` format. Terse findings: state the issue and its location. Skip explanation unless the fix is non-obvious. No preamble.
+
+        ```text
+        ## src/Button.tsx
+
+        src/Button.tsx:42 - icon button missing aria-label
+        src/Button.tsx:18 - input lacks label
+        src/Button.tsx:55 - animation missing prefers-reduced-motion
+        src/Button.tsx:67 - transition: all -> list properties
+
+        ## src/Modal.tsx
+
+        src/Modal.tsx:12 - missing overscroll-behavior: contain
+        src/Modal.tsx:34 - "..." -> "…"
+
+        ## src/Card.tsx
+
+        ✓ pass
+        ```
 
         ## Usage
 
         When a user provides a file or pattern argument:
-        1. Read [references/command.md](references/command.md)
-        2. Read the specified files
-        3. Apply all rules from the guidelines
-        4. Output findings using the format specified in the guidelines
+        1. Read the specified files
+        2. Apply all rules from the guidelines
+        3. Output findings using the format specified in the guidelines
 
-        If no files specified, ask the user which files to review.
+        If no files are specified, ask the user which files to review.
     - name: webapp-testing
       description: Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.
       instructions: |-

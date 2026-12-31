@@ -1,6 +1,6 @@
 ---
 name: hr-chatbot-design
-description: Help HR technology teams design HR service-delivery chatbots and conversational tools for platforms like Slack and Microsoft Teams. Use when asked to design an HR chatbot, build a Slack bot for HR questions, plan a Teams HR assistant, write conversation flows for an HR bot, or decide what an HR bot should and shouldn't handle.
+description: HR chatbots.
 ---
 
 # HR chatbot design

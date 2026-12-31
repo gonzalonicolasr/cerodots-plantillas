@@ -46,6 +46,10 @@ agents:
       - keyword-opportunity-map
       - technical-seo-triage
       - content-brief
+    skills:
+      - keyword-opportunity-map
+      - technical-seo-triage
+      - content-brief
   - key: scout
     name: Scout
     title: Keyword Researcher
@@ -54,6 +58,8 @@ agents:
       color: cyan
       mascotExpression: curious
     playbooks:
+      - keyword-opportunity-map
+    skills:
       - keyword-opportunity-map
   - key: atlas
     name: Atlas
@@ -64,6 +70,8 @@ agents:
       mascotExpression: thinking
     playbooks:
       - technical-seo-triage
+    skills:
+      - technical-seo-triage
   - key: quill
     name: Quill
     title: SEO Content Editor
@@ -72,6 +80,8 @@ agents:
       color: coral
       mascotExpression: happy
     playbooks:
+      - content-brief
+    skills:
       - content-brief
 chiefOfStaff: nova
 rooms:
@@ -130,6 +140,103 @@ playbooks:
       - landing page
       - content update
     instructions: Define the audience, situation, primary intent, desired next action, and why this business can answer credibly. State the page's promise and information gain in one sentence. Review supplied evidence and list claims that need a source, example, product expert, or customer proof. Create an outline that follows the reader's questions rather than a keyword list. Suggest relevant internal links and a natural conversion path. Include working title, promise, angle, outline, evidence needs, internal links, CTA, metadata suggestions, and a quality checklist.
+skills:
+  version: 1
+  entries:
+    - name: keyword-opportunity-map
+      description: Build an evidence-based map of search topics, intent, gaps, and priorities.
+      instructions: |
+        ---
+        name: keyword-opportunity-map
+        description: Build an evidence-based map of search topics, intent, gaps, and priorities.
+        ---
+
+        # Keyword Opportunity Map
+
+        ## Use this when
+
+        The user provides search queries, landing pages, competitor examples, customer language, or a market they want to investigate.
+
+        ## Process
+
+        1. Clarify the product, audience, geography, conversion goal, and available date range.
+        2. Keep observed metrics separate from estimates. Never invent search volume, ranking, traffic, or difficulty.
+        3. Group queries by shared intent and the page that could satisfy them, not by wording alone.
+        4. Label each cluster by intent, funnel stage, current coverage, likely business value, and evidence quality.
+        5. Flag cannibalization and clusters that need a new page versus an existing-page improvement.
+        6. Rank opportunities using impact, confidence, effort, and time to feedback.
+
+        ## Output
+
+        - Evidence and assumptions
+        - Prioritized opportunity table
+        - Suggested page or owner for each cluster
+        - Internal-link opportunities
+        - Top three next actions and the metric that would validate each one
+
+        ## Guardrails
+
+        Do not present estimated metrics as measured facts. Do not recommend a page solely because a phrase appears to have volume; connect it to user intent and business value.
+    - name: technical-seo-triage
+      description: Turn crawl and indexing evidence into reproducible, severity-ranked technical findings.
+      instructions: |
+        ---
+        name: technical-seo-triage
+        description: Turn crawl and indexing evidence into reproducible, severity-ranked technical findings.
+        ---
+
+        # Technical SEO Triage
+
+        ## Use this when
+
+        The user has crawl results, Search Console evidence, URL samples, rendering problems, or a suspected indexing issue.
+
+        ## Process
+
+        1. Establish the symptom, affected templates or URLs, first-known date, and expected behavior.
+        2. Gather evidence from representative URLs and distinguish site-wide issues from isolated examples.
+        3. Check discovery, robots rules, status codes, redirects, canonicals, renderability, indexability, sitemaps, structured data, internal links, and performance only where relevant.
+        4. Identify the most likely cause and list plausible alternatives when evidence is incomplete.
+        5. Rank each finding as blocker, high, medium, or low based on reach and business impact.
+        6. Define a fix owner and a verification step that can prove the issue is resolved.
+
+        ## Output
+
+        For every finding provide: evidence, affected scope, severity, likely cause, recommended fix, risk, owner, and verification.
+
+        ## Guardrails
+
+        Do not claim a crawl or index state without evidence. Avoid dumping generic audit checks that are unrelated to the reported symptom.
+    - name: content-brief
+      description: Create a search-informed content brief that is useful to readers and specific to the business.
+      instructions: |
+        ---
+        name: content-brief
+        description: Create a search-informed content brief that is useful to readers and specific to the business.
+        ---
+
+        # Content Brief
+
+        ## Use this when
+
+        A validated topic or search opportunity needs to become a page, article, comparison, guide, or update.
+
+        ## Process
+
+        1. Define the audience, situation, primary intent, desired next action, and why this business can answer credibly.
+        2. State the page's promise and information gain in one sentence.
+        3. Review the supplied evidence and list claims that need a source, example, product expert, or customer proof.
+        4. Create an outline that follows the reader's questions rather than a keyword list.
+        5. Suggest relevant internal links and a natural conversion path.
+        6. Add an editing checklist for clarity, accuracy, originality, accessibility, and search presentation.
+
+        ## Output
+
+        Include working title, reader and intent, promise, angle, outline, evidence needs, internal links, CTA, metadata suggestions, and quality checklist.
+
+        ## Guardrails
+
+        Never fabricate quotes, results, expertise, or statistics. Do not force exact-match phrases or pad the outline with sections that do not help the reader.
 examples:
   - title: Build a 30-day search roadmap
     input: Review the search data I provide, identify our three strongest growth opportunities, and build a 30-day plan with owners and success measures.

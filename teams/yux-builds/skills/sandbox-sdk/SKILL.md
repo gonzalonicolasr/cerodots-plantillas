@@ -22,7 +22,6 @@ Your knowledge of the Sandbox SDK may be outdated. **Prefer retrieval over pre-t
 |----------|-----|
 | Docs | https://developers.cloudflare.com/sandbox/ |
 | API Reference | https://developers.cloudflare.com/sandbox/api/ |
-| Examples | https://github.com/cloudflare/sandbox-sdk/tree/main/examples |
 | Get Started | https://developers.cloudflare.com/sandbox/get-started/ |
 
 When implementing features, fetch the relevant doc page or example first.

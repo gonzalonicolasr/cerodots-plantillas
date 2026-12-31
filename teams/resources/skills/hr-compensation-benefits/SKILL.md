@@ -1,6 +1,6 @@
 ---
 name: hr-compensation-benefits
-description: Help HR managers with compensation and benefits programs. Use when asked to analyze compensation data, design a bonus plan, create benefits programs, conduct a job evaluation, write a compensation philosophy, calculate pay rates, develop retention strategies, or any compensation and benefits task.
+description: Comp and benefits.
 ---
 
 # HR compensation and benefits

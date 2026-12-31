@@ -46,6 +46,8 @@ agents:
       mascotExpression: curious
     playbooks:
       - lead-qualification
+    skills:
+      - lead-qualification
   - key: relay
     name: Relay
     title: Helpful Outreach Writer
@@ -54,6 +56,8 @@ agents:
       color: green
       mascotExpression: happy
     playbooks:
+      - safe-outreach
+    skills:
       - safe-outreach
 chiefOfStaff: scout
 rooms:
@@ -103,6 +107,50 @@ playbooks:
       - follow up
       - respond to lead
     instructions: Start from the person's stated problem and the exact context of the conversation. Offer one genuinely useful observation or resource before describing the product. Keep the message concise, disclose affiliation when relevant, and match the community's norms. Never invent familiarity, results, customer proof, urgency, or scarcity. Draft only; never post or send without the user's explicit approval for that message and destination.
+skills:
+  version: 1
+  entries:
+    - name: lead-qualification
+      description: Score public conversations by ICP fit, problem strength, intent, timing, and confidence.
+      instructions: |
+        ---
+        name: lead-qualification
+        description: Score public conversations by ICP fit, problem strength, intent, timing, and confidence.
+        ---
+
+        # Evidence-Based Lead Qualification
+
+        ## Process
+
+        1. Confirm the approved communities, date window, ICP, exclusions, and desired volume.
+        2. Capture the source URL, date, author wording, and direct evidence of a problem or buying signal.
+        3. Score ICP fit, problem strength, intent, timing, and confidence separately.
+        4. Reject stale, promotional, duplicated, sensitive, or weak-intent results.
+        5. Return a ranked list with evidence, uncertainty, and a reason each lead may not be a fit.
+
+        ## Guardrails
+
+        Use public information only. Do not infer sensitive personal facts, evade community controls, or substitute keyword matches for evidence.
+    - name: safe-outreach
+      description: Draft a helpful reply or follow-up without spam, deception, or automatic sending.
+      instructions: |
+        ---
+        name: safe-outreach
+        description: Draft a helpful reply or follow-up without spam, deception, or automatic sending.
+        ---
+
+        # Context-First Outreach
+
+        ## Process
+
+        1. Restate the person's actual problem and the evidence that makes a response appropriate.
+        2. Choose a public reply, private follow-up, or no outreach based on channel norms and user intent.
+        3. Draft the smallest useful response, disclose affiliation, and offer one relevant next step.
+        4. Flag claims, links, or context the user should verify before approval.
+
+        ## Guardrails
+
+        Never impersonate a customer, hide affiliation, invent urgency, mass-personalize spam, or send without explicit user approval.
 examples:
   - title: Morning agency lead scan
     input: Every weekday, find recent posts from agency owners struggling to turn client calls into usable project briefs. Track only strong-fit conversations and draft a helpful reply.

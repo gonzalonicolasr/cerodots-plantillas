@@ -235,7 +235,7 @@ data = page.css('.quote .text::text').getall()
 
 ### Remote Browser Sessions
 
-Use `RemoteSession` or `AsyncRemoteSession` to connect to an already-running browser through the [Chrome DevTools Protocol](https://chromedevtools.github.io/devtools-protocol/). Pass a WebSocket endpoint (`ws://`/`wss://`) or an HTTP endpoint such as `http://localhost:9222` as `cdp_url`. These are session classes only. `StealthySession` and `StealthyFetcher` do not accept `cdp_url`.
+Use `RemoteSession` or `AsyncRemoteSession` to connect to an already-running browser through the Chrome DevTools Protocol. Pass a WebSocket endpoint (`ws://`/`wss://`) or an HTTP endpoint such as `http://localhost:9222` as `cdp_url`. These are session classes only. `StealthySession` and `StealthyFetcher` do not accept `cdp_url`.
 
 ```python
 from scrapling.fetchers import RemoteSession

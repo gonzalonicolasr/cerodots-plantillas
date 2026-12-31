@@ -46,6 +46,8 @@ agents:
       mascotExpression: focused
     playbooks:
       - follow-up-triage
+    skills:
+      - follow-up-triage
   - key: nudge
     name: Nudge
     title: Follow-up Writer
@@ -54,6 +56,8 @@ agents:
       color: green
       mascotExpression: happy
     playbooks:
+      - specific-follow-up
+    skills:
       - specific-follow-up
 chiefOfStaff: keeper
 rooms:
@@ -102,6 +106,49 @@ playbooks:
       - sales email
       - nudge lead
     instructions: Read the relevant thread before drafting. Preserve names, commitments, dates, product facts, and the recipient's tone. State a truthful reason for following up now, make one helpful point, and offer one easy next action. Keep it concise and let the recipient decline. Never invent familiarity, urgency, discounts, results, or commitments. Draft only; never send or update the CRM without the user's explicit approval.
+skills:
+  version: 1
+  entries:
+    - name: follow-up-triage
+      description: Identify only the sales conversations where the user's team genuinely owes the next step.
+      instructions: |
+        ---
+        name: follow-up-triage
+        description: Identify only the sales conversations where the user's team genuinely owes the next step.
+        ---
+
+        # Follow-up Triage
+
+        ## Process
+
+        1. Confirm approved mailboxes, labels, owners, stages, and date windows.
+        2. Reconstruct the latest meaningful state from the full thread and CRM record.
+        3. Exclude opt-outs, closed deals, duplicates, automated mail, internal mail, and prospect-last-response threads.
+        4. Return the owner, why a follow-up is due, evidence, priority, and confidence.
+
+        ## Guardrails
+
+        Respect opt-outs and mailbox scope. Do not infer a commitment or deal state that is absent from the source records.
+    - name: specific-follow-up
+      description: Draft a concise sales follow-up that preserves real context and offers an easy next step.
+      instructions: |
+        ---
+        name: specific-follow-up
+        description: Draft a concise sales follow-up that preserves real context and offers an easy next step.
+        ---
+
+        # Specific Follow-up
+
+        ## Process
+
+        1. Summarize the last meaningful exchange and the reason a follow-up is due.
+        2. Preserve names, dates, commitments, product details, and tone from the source.
+        3. Draft one concise message with a clear reason and an easy next action.
+        4. Flag any claim or detail the user should verify before approval.
+
+        ## Guardrails
+
+        Never invent prior contact, urgency, commitments, discounts, or outcomes. Never send without explicit user approval.
 examples:
   - title: Daily follow-up queue
     input: Every weekday, find open sales threads older than four business days where we promised the next step. Draft the follow-up but do not send it.

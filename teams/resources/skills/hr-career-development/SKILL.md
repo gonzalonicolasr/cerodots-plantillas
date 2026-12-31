@@ -1,6 +1,6 @@
 ---
 name: hr-career-development
-description: Help HR teams and managers design career development programs, frameworks, and conversations. Use when asked to create career paths, build individual development plans, design career ladders, run career development conversations, develop career frameworks, or similar career growth tasks.
+description: Career growth.
 ---
 
 # HR career development

@@ -1,6 +1,6 @@
 ---
 name: hr-compliance
-description: Help HR managers with HR compliance and workplace policies. Use when asked to write an employee handbook, develop OSHA compliance, manage EEO compliance, handle FMLA, conduct a compliance audit, create background check policies, develop immigration compliance strategies, or any HR compliance task.
+description: HR compliance.
 ---
 
 # HR compliance and workplace policies

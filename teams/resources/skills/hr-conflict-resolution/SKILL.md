@@ -1,6 +1,6 @@
 ---
 name: hr-conflict-resolution
-description: Help HR managers with workplace conflict resolution. Use when asked to resolve a workplace conflict, mediate between employees, facilitate a difficult conversation, develop conflict resolution training, address a team dispute, create a conflict resolution policy, or any workplace conflict task.
+description: Resolve conflict.
 ---
 
 # HR conflict resolution

@@ -1,6 +1,6 @@
 ---
 name: hr-analytics
-description: Help HR managers with HR analytics and data management. Use when asked to analyze employee data, create HR metrics, build an HR dashboard, analyze turnover data, develop HR reports, build predictive analytics models, create a data governance strategy, or any HR data and analytics task, or analyze HR data at depth.
+description: HR analytics.
 ---
 
 # HR analytics and data

@@ -1,6 +1,6 @@
 ---
 name: hr-agentic-ai
-description: Help HR leaders, HR technology teams, and People Ops professionals understand, evaluate, and govern agentic AI systems deployed in HR contexts, including autonomous HR agents, multi-agent workflows, and AI-driven HR process automation. Use when asked to use AI agents for HR, build an HR automation agent, govern agentic AI in HR, design multi-agent HR workflows, or evaluate autonomous AI for HR processes.
+description: Agentic AI in HR.
 ---
 
 # Agentic AI in HR

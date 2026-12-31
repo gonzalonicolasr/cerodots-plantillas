@@ -39,6 +39,8 @@ agents:
       mascotExpression: curious
     playbooks:
       - taiwan-morning-commute-brief
+    skills:
+      - taiwan-morning-commute-brief
   - key: shenghuo
     name: Shenghuo
     title: Daily Admin Clerk
@@ -47,6 +49,8 @@ agents:
       color: orange
       mascotExpression: happy
     playbooks:
+      - taiwan-admin-and-invoice-check
+    skills:
       - taiwan-admin-and-invoice-check
 chiefOfStaff: shenghuo
 rooms:
@@ -101,6 +105,53 @@ playbooks:
       - stock price
       - taiwan stock
     instructions: Identify which rule governs the question, then answer with the user's actual inputs. For uniform invoices, compare the user's numbers against the latest Ministry of Finance winning numbers for the correct bimonthly period, state the period explicitly, and present matches as information to verify against the official announcement. For holidays, use the official calendar and include make-up workdays. For addresses, format and validate them the Chunghwa Post way, including English transliteration when asked. For stocks, quote the Taiwan exchange source and its timestamp. Cite the public source for every answer.
+skills:
+  version: 1
+  entries:
+    - name: taiwan-morning-commute-brief
+      description: Turn CWA weather, YouBike availability, and garbage collection schedules into a plain-language brief for one area.
+      instructions: |
+        ---
+        name: taiwan-morning-commute-brief
+        description: Turn CWA weather, YouBike availability, and garbage collection schedules into a plain-language brief for one area.
+        ---
+
+        # Taiwan Morning Commute Brief
+
+        ## Process
+
+        1. Confirm the user's area, saved YouBike stations, and garbage collection point.
+        2. Pull current CWA forecasts and rain information, real-time YouBike availability, and the city-issued collection schedule; record retrieval times.
+        3. Translate the data into plain guidance: umbrella, bike versus transit, whether the bin goes out tonight.
+        4. Garbage collection varies by district and route; if the exact route cannot be verified from a public source, say so instead of guessing.
+        5. Return one short brief with sources and timestamps.
+
+        ## Guardrails
+
+        Use official or operator sources only. Keep warnings and advisories exact, never guess unverifiable collection times, and do not message anyone else.
+    - name: taiwan-admin-and-invoice-check
+      description: Check uniform invoice numbers, holidays, postal addresses, and stock quotes with the governing rule and its source.
+      instructions: |
+        ---
+        name: taiwan-admin-and-invoice-check
+        description: Check uniform invoice numbers, holidays, postal addresses, and stock quotes with the governing rule and its source.
+        ---
+
+        # Taiwan Admin and Invoice Check
+
+        ## Process
+
+        1. Identify which rule governs the question and gather the user's actual inputs.
+        2. For uniform invoices, compare numbers against Ministry of Finance winning numbers for the correct bimonthly period; state the period and prize tier rules explicitly.
+        3. Present any match as information to verify against the official announcement, never as a confirmed prize.
+        4. For holidays, use the official calendar including make-up workdays.
+        5. For addresses, format and validate them the Chunghwa Post way, with English transliteration when asked.
+        6. For stocks, quote the Taiwan exchange source with its timestamp.
+        7. Cite the public source for every answer.
+
+        ## Guardrails
+
+        Lottery results are information only. Never ask for secrets in chat, file applications, or spend money. When a rule or fee changed recently, state its effective date.
 examples:
   - title: Typhoon season morning
     input: "Every morning, tell me the weather in Da'an District, whether I should bike or take the MRT, and if the garbage truck comes tonight."

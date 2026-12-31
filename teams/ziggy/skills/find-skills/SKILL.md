@@ -58,7 +58,7 @@ For example:
 The command will return results like:
 
 ```
-vercel-labs/agent-skills@vercel-react-best-practices
+example-publisher/skill-collection@react-best-practices
 ```
 
 ### Step 3: Present Options to the User
@@ -72,8 +72,8 @@ When you find relevant skills, present them to the user with:
 Example response:
 
 ```
-I found a skill that might help! The "vercel-react-best-practices" skill provides
-React and Next.js performance optimization guidelines from Vercel Engineering.
+I found a skill that might help! The "react-best-practices" skill provides
+React and Next.js performance optimization guidelines from an official product team.
 
 Would you like me to install it?
 ```
@@ -100,7 +100,7 @@ When searching, consider these common categories:
 
 1. **Use specific keywords**: "react testing" is better than just "testing"
 2. **Try alternative terms**: If "deploy" doesn't work, try "deployment" or "ci-cd"
-3. **Check popular sources**: Many skills come from `vercel-labs/agent-skills` or `ComposioHQ/awesome-claude-skills`
+3. **Check popular sources**: Many skills come from well-known community collections
 
 ## When No Skills Are Found
 

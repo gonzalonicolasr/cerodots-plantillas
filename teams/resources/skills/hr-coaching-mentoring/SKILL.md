@@ -1,6 +1,6 @@
 ---
 name: hr-coaching-mentoring
-description: Help HR teams design coaching and mentoring programs, train managers in coaching skills, and support individual coaching conversations. Use when asked to build a coaching culture, create a mentoring program, develop manager coaching skills, design coaching frameworks, run coaching sessions, or similar coaching and mentoring tasks.
+description: Coaching, mentoring.
 ---
 
 # HR coaching and mentoring

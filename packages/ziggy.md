@@ -1158,7 +1158,7 @@ skills:
 
         ```\r
 
-        vercel-labs/agent-skills@vercel-react-best-practices\r
+        example-publisher/skill-collection@react-best-practices\r
 
         ```\r
 
@@ -1186,9 +1186,9 @@ skills:
 
         ```\r
 
-        I found a skill that might help! The \"vercel-react-best-practices\" skill provides\r
+        I found a skill that might help! The \"react-best-practices\" skill provides\r
 
-        React and Next.js performance optimization guidelines from Vercel Engineering.\r
+        React and Next.js performance optimization guidelines from an official product team.\r
 
         \r
 
@@ -1242,7 +1242,7 @@ skills:
 
         2. **Try alternative terms**: If \"deploy\" doesn't work, try \"deployment\" or \"ci-cd\"\r
 
-        3. **Check popular sources**: Many skills come from `vercel-labs/agent-skills` or `ComposioHQ/awesome-claude-skills`\r
+        3. **Check popular sources**: Many skills come from well-known community collections\r
 
         \r
 

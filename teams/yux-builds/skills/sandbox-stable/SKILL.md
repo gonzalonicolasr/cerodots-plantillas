@@ -30,7 +30,7 @@ Before writing code, inspect the app:
 
 Never mix a stable Worker package with an `@next` container image (or the reverse).
 
-Skills install: [Agent setup](https://developers.cloudflare.com/agent-setup/index.md) · [cloudflare/skills](https://github.com/cloudflare/skills)
+Skills install: [Agent setup](https://developers.cloudflare.com/agent-setup/index.md)
 
 ## 2. Contract — non-negotiables
 
@@ -87,7 +87,6 @@ Fetch the page before implementing. Installed stable types win over guesses.
 | API index | [API reference](https://developers.cloudflare.com/sandbox/sdk/api/index.md) |
 | Deprecated APIs **while staying on stable** | [2026 deprecation guide](https://developers.cloudflare.com/sandbox/sdk/migrate/index.md) |
 | Self-deployed bridge | [Bridge](https://developers.cloudflare.com/sandbox/sdk/bridge/index.md) · [Bridge HTTP API](https://developers.cloudflare.com/sandbox/sdk/bridge/http-api/index.md) |
-| Examples (stable/`main`) | [examples on GitHub](https://github.com/cloudflare/sandbox-sdk/tree/main/examples) |
 | New work on 1.0 preview | **`sandbox-next`** · [1.0 preview](https://developers.cloudflare.com/sandbox/index.md) |
 | Port existing app to `@next` | **`sandbox-migrate-to-next`** · [Migrate](https://developers.cloudflare.com/sandbox/sdk/migrate/index.md) |
 

@@ -1,6 +1,6 @@
 ---
 name: hr-ar-vr
-description: Help HR and recruiting teams hire and assess AR/VR (augmented and virtual reality) engineering and design candidates. Use when asked to write an AR/VR engineer job description, create a spatial computing interview, assess an AR/VR candidates portfolio, build an AR/VR role leveling framework, or similar AR/VR hiring tasks.
+description: AR/VR hiring.
 ---
 
 # HR AR/VR hiring

@@ -1,6 +1,6 @@
 ---
 name: hr-consulting
-description: Help HR business partners, HR leaders, and internal HR consultants advise business stakeholders, diagnose people problems, build business cases, and deliver strategic HR consulting engagements. Use when asked to advise a business leader on a people issue, build an HR business case, consult on an org problem, run an HR diagnostic, or position HR as a strategic advisor.
+description: HR consulting.
 ---
 
 # Internal HR consulting

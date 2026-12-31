@@ -1,6 +1,6 @@
 ---
 name: hr-audit
-description: Help HR and compliance teams plan and conduct HR audits, including policy compliance reviews, I-9/documentation audits, pay equity checks, and process audits. Use when asked to conduct an HR audit, audit HR compliance, review personnel files for compliance, build an HR audit checklist, or similar HR audit tasks.
+description: HR audits.
 ---
 
 # HR audit

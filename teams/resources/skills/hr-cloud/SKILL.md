@@ -1,6 +1,6 @@
 ---
 name: hr-cloud
-description: Help HR and technical recruiting teams hire, screen, and interview cloud engineering candidates (AWS/Azure/GCP, DevOps, cloud architecture). Use when asked to write a cloud engineer job description, create cloud interview questions, assess a cloud candidates skills, build a cloud role leveling framework, or similar cloud-hiring tasks.
+description: Cloud hiring.
 ---
 
 # HR cloud hiring

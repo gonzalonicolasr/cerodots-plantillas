@@ -1,6 +1,6 @@
 ---
 name: hr-ai-governance
-description: Help HR and compliance teams govern the responsible use of AI in HR processes, including hiring algorithms, monitoring tools, and policy design. Use when asked to design an AI governance policy for HR, assess bias risk in a hiring algorithm, write an AI use policy for HR, audit an HR AI tool, or similar HR AI governance tasks.
+description: HR AI policy.
 ---
 
 # HR AI governance

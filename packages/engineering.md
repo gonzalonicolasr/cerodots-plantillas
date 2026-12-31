@@ -45,6 +45,9 @@ agents:
     playbooks:
       - architecture-decision
       - implementation-plan
+    skills:
+      - architecture-decision
+      - implementation-plan
   - key: lin
     name: Lin
     title: Backend Engineer
@@ -53,6 +56,9 @@ agents:
       color: green
       mascotExpression: thinking
     playbooks:
+      - architecture-decision
+      - implementation-plan
+    skills:
       - architecture-decision
       - implementation-plan
   - key: pixel
@@ -64,6 +70,8 @@ agents:
       mascotExpression: happy
     playbooks:
       - implementation-plan
+    skills:
+      - implementation-plan
   - key: rigel
     name: Rigel
     title: QA and Release Engineer
@@ -72,6 +80,8 @@ agents:
       color: orange
       mascotExpression: curious
     playbooks:
+      - release-readiness
+    skills:
       - release-readiness
 chiefOfStaff: ada
 rooms:
@@ -117,6 +127,99 @@ playbooks:
       - launch checklist
       - go live
     instructions: Map the release to its acceptance criteria and affected user flows. Confirm automated checks and record relevant manual verification. Review data changes, compatibility, security, permissions, failure states, and observability. Classify remaining uncertainty by likelihood and impact. Confirm rollout order, owner, rollback path, and post-release checks. Return Ready, Ready with conditions, or Not ready followed by evidence, open risks, rollout, rollback, monitoring, and communication. Never infer passing checks that were not run.
+skills:
+  version: 1
+  entries:
+    - name: architecture-decision
+      description: Record a focused technical decision with context, alternatives, tradeoffs, and follow-up.
+      instructions: |
+        ---
+        name: architecture-decision
+        description: Record a focused technical decision with context, alternatives, tradeoffs, and follow-up.
+        ---
+
+        # Architecture Decision
+
+        ## Use this when
+
+        A meaningful implementation choice affects interfaces, data, security, operations, compatibility, or future work.
+
+        ## Process
+
+        1. Inspect the existing system and state the user or operational outcome being protected.
+        2. Record constraints, known facts, assumptions, and non-goals.
+        3. Describe two or three realistic options, including keeping the current design.
+        4. Compare complexity, reversibility, compatibility, security, performance, and maintenance cost.
+        5. Choose the smallest option that satisfies the outcome and explain why.
+        6. Define consequences, migration or rollback needs, and a date or condition for revisiting the choice.
+
+        ## Output
+
+        Use: Status, Context, Decision, Alternatives, Consequences, Verification, and Follow-up.
+
+        ## Guardrails
+
+        Do not invent system constraints. Do not use an architecture record to hide an unresolved product decision or to justify unnecessary infrastructure.
+    - name: implementation-plan
+      description: Convert a requested outcome into sequenced engineering work with ownership and verification.
+      instructions: |
+        ---
+        name: implementation-plan
+        description: Convert a requested outcome into sequenced engineering work with ownership and verification.
+        ---
+
+        # Implementation Plan
+
+        ## Use this when
+
+        A feature, fix, migration, or refactor crosses multiple files, layers, or owners.
+
+        ## Process
+
+        1. Restate the user-visible outcome and acceptance criteria.
+        2. Inspect the relevant code paths, tests, stored data, and release constraints.
+        3. Separate required work from optional follow-ups and identify compatibility needs.
+        4. Break the work into the smallest independently verifiable steps.
+        5. Assign an owner or discipline to each step and call out dependencies.
+        6. Define proportionate tests, manual checks, telemetry, rollback, and documentation.
+
+        ## Output
+
+        Provide scope, non-goals, assumptions, ordered work items, ownership, tests, risks, rollout, and definition of done.
+
+        ## Guardrails
+
+        Do not propose edits before inspecting the existing behavior. Preserve unrelated user work and require confirmation before destructive migrations or irreversible external actions.
+    - name: release-readiness
+      description: Decide whether a change is ready to ship using evidence, risk, rollback, and communication.
+      instructions: |
+        ---
+        name: release-readiness
+        description: Decide whether a change is ready to ship using evidence, risk, rollback, and communication.
+        ---
+
+        # Release Readiness
+
+        ## Use this when
+
+        A change is approaching merge, deployment, distribution, or a public release.
+
+        ## Process
+
+        1. Map the release to its acceptance criteria and affected user flows.
+        2. Confirm automated checks and record relevant manual verification.
+        3. Review data changes, compatibility, security, permissions, failure states, and observability.
+        4. Identify remaining uncertainty and classify it by likelihood and impact.
+        5. Confirm rollout order, owner, rollback path, and post-release checks.
+        6. Prepare concise user-facing or maintainer-facing notes where behavior changes.
+
+        ## Output
+
+        Return a clear Ready, Ready with conditions, or Not ready decision followed by evidence, open risks, rollout, rollback, monitoring, and communication.
+
+        ## Guardrails
+
+        Never infer passing checks that were not run. A green test suite does not replace verifying the important rendered or end-to-end behavior.
 examples:
   - title: Plan and ship a team template feature
     input: Inspect this repository and propose the smallest safe plan for adding team templates. Include ownership, tests, risks, and a release checklist.

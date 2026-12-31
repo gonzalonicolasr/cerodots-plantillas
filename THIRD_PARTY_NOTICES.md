@@ -55,7 +55,7 @@ Texto oficial: <https://www.apache.org/licenses/LICENSE-2.0>. Al final de este a
 - Aviso: El original no nombra un titular de copyright.
 - Origen: [cloudflare/skills](https://github.com/cloudflare/skills)
 - Habilidades: `agents-sdk` (yux-builds), `basin` (yux-builds), `cloudflare-email-service` (yux-builds), `cloudflare-one` (yux-builds), `cloudflare-one-migrations` (yux-builds), `durable-objects` (yux-builds), `k2` (yux-builds), `nextjs-on-cloudflare` (yux-builds), `sandbox-migrate-to-next` (yux-builds), `sandbox-next` (yux-builds), `sandbox-sdk` (yux-builds), `sandbox-stable` (yux-builds), `turnstile-spin` (yux-builds), `web-perf` (yux-builds), `workers-best-practices` (yux-builds), `wrangler` (yux-builds)
-- Cambios: en `nextjs-on-cloudflare` quitamos el comando de instalación.
+- Cambios: quitamos links en `agents-sdk`, `basin`, `k2`, `nextjs-on-cloudflare`, `sandbox-next`, `sandbox-sdk`, `sandbox-stable` y `web-perf`; en `nextjs-on-cloudflare` también quitamos el comando de instalación.
 
 ### OpenAI
 
@@ -105,6 +105,7 @@ Cada grupo conserva su aviso de copyright. El texto de permiso que sigue vale pa
 - **Vercel (el original declara MIT, sin línea de copyright)** Habilidades: `vercel-react-best-practices` (dev-team, game-dev), `web-design-guidelines` (dev-team, game-dev).
 - **Copyright (c) 2026 Jordan Taylor** Habilidades: `tts` (sieu-clone-stick).
 - **Copyright (c) 2026 Cristiano Capasso** Habilidades: `script-writer` (sieu-clone-stick).
+- **Hermes Agent (el original declara MIT, sin línea de copyright)** Habilidades: `cxssboot-autopilot` (odyeeey), `cxssboot-goal` (odyeeey), `cxssboot-loop` (odyeeey), `cxssboot-review` (odyeeey), `cxssboot-team` (odyeeey).
 
 ```text
 MIT License

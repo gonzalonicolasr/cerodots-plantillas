@@ -1,6 +1,6 @@
 ---
 name: hr-ai
-description: Help HR managers, recruiters, and talent acquisition teams understand Artificial Intelligence (AI), Machine Learning (ML), Generative AI, LLM Engineering, AI Infrastructure, and modern AI product development workflows. Use when asked to explain AI engineering, screen AI engineers, understand machine learning roles, compare AI and data science, evaluate AI skills, create AI interview questions, understand LLM systems, or any AI and machine learning hiring and recruiting task.
+description: AI basics for HR.
 ---
 
 # HR AI hiring

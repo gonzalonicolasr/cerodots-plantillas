@@ -44,6 +44,8 @@ agents:
       mascotExpression: curious
     playbooks:
       - change-detection
+    skills:
+      - change-detection
   - key: prism
     name: Prism
     title: Strategy Analyst
@@ -52,6 +54,8 @@ agents:
       color: purple
       mascotExpression: thinking
     playbooks:
+      - decision-brief
+    skills:
       - decision-brief
 chiefOfStaff: prism
 rooms:
@@ -96,6 +100,49 @@ playbooks:
       - strategy brief
       - competitor pricing
     instructions: Restate the verified observation before interpreting it. Connect the change to the user's audience, buying situation, and current strategy. List at least two plausible explanations when intent is uncertain. Assess reach, impact, confidence, reversibility, and time sensitivity. Recommend watch, investigate, respond, or ignore with a clear owner and revisit condition. Do not copy a competitor or create urgency without evidence.
+skills:
+  version: 1
+  entries:
+    - name: change-detection
+      description: Record meaningful public competitor changes with dated evidence and confidence.
+      instructions: |
+        ---
+        name: change-detection
+        description: Record meaningful public competitor changes with dated evidence and confidence.
+        ---
+
+        # Material Change Detection
+
+        ## Process
+
+        1. Confirm the companies, pages, signals, and cadence the user wants monitored.
+        2. Capture the source, observation date, and before-and-after evidence where available.
+        3. Classify the change as pricing, packaging, positioning, product, distribution, hiring, or noise.
+        4. Record confidence and exclude cosmetic edits or unsupported conclusions.
+
+        ## Guardrails
+
+        Use public evidence only. Do not imply access to confidential plans or treat every visual edit as a strategic move.
+    - name: decision-brief
+      description: Turn verified competitor changes into a watch, investigate, respond, or ignore decision.
+      instructions: |
+        ---
+        name: decision-brief
+        description: Turn verified competitor changes into a watch, investigate, respond, or ignore decision.
+        ---
+
+        # Competitive Decision Brief
+
+        ## Process
+
+        1. Separate observed facts from plausible explanations.
+        2. Evaluate relevance to the user's audience, product, positioning, and current strategy.
+        3. Rank implications by potential impact and confidence.
+        4. Recommend watch, investigate, respond, or ignore, with an owner and next checkpoint.
+
+        ## Guardrails
+
+        Do not copy competitors blindly, manufacture urgency, or recommend roadmap changes without tying them to the user's own evidence and priorities.
 examples:
   - title: Weekly pricing and positioning watch
     input: Watch these five competitors' pricing and homepages every Monday. Tell me only when something material changed and whether we should respond.

@@ -94,7 +94,6 @@ skills:
         | Voice | [Voice](https://developers.cloudflare.com/agents/communication-channels/voice/index.md) | Experimental STT/TTS, `withVoice` |
         | Browse the web | [Browser tools](https://developers.cloudflare.com/agents/tools/browser/index.md) | Experimental CDP browser automation |
         | Think | [Think](https://developers.cloudflare.com/agents/harnesses/think/index.md) | Experimental higher-level chat agent class |
-        | Migrations | [AI SDK v5](https://github.com/cloudflare/agents/blob/main/docs/agents/migration-to-ai-sdk-v5.md), [AI SDK v6](https://github.com/cloudflare/agents/blob/main/docs/agents/migration-to-ai-sdk-v6.md) | Upgrading `@cloudflare/ai-chat` |
 
         ## Capabilities
 
@@ -259,11 +258,11 @@ skills:
 
         # Cloudflare Basin
 
-        Basin ingests and transforms events, manages Apache Iceberg tables in R2, and queries them with distributed SQL. Start with the [Basin overview](https://developers.cloudflare.com/basin/index.md) and retrieve the relevant current docs before implementing changes, especially for limits, pricing, permissions, and CLI syntax. While PR #33850 remains open, use the proposed pages in that PR if the new URLs have not been published.
+        Basin ingests and transforms events, manages Apache Iceberg tables in R2, and queries them with distributed SQL. Start with the [Basin overview](https://developers.cloudflare.com/basin/index.md) and retrieve the relevant current docs before implementing changes, especially for limits, pricing, permissions, and CLI syntax. While the new docs are rolling out, use the pages already proposed if the new URLs have not been published.
 
         ## Rebrand
 
-        Cloudflare Data Platform is now **Basin**. Cloudflare Pipelines, R2 Data Catalog, and R2 SQL are now **Basin Pipelines**, **Basin Catalog**, and **Basin SQL**. Existing resources and configurations continue to work. The prior Wrangler command families also continue to work: `wrangler pipelines`, `wrangler r2 bucket catalog`, and `wrangler r2 sql`. Use the new Basin commands and documentation URLs in new guidance. Legacy API identifiers and metrics names may still use the old terms; check the current docs for deprecation details. The migration is documented in [cloudflare-docs PR #33850](https://github.com/cloudflare/cloudflare-docs/pull/33850).
+        Cloudflare Data Platform is now **Basin**. Cloudflare Pipelines, R2 Data Catalog, and R2 SQL are now **Basin Pipelines**, **Basin Catalog**, and **Basin SQL**. Existing resources and configurations continue to work. The prior Wrangler command families also continue to work: `wrangler pipelines`, `wrangler r2 bucket catalog`, and `wrangler r2 sql`. Use the new Basin commands and documentation URLs in new guidance. Legacy API identifiers and metrics names may still use the old terms; check the current docs for deprecation details. The migration is documented in the Cloudflare docs.
 
         ## Choose the workflow
 
@@ -839,7 +838,7 @@ skills:
 
         # Cloudflare K2
 
-        K2 is a durable log for decoupling event producers and consumers. Start with the [K2 overview](https://developers.cloudflare.com/k2/index.md), then retrieve the relevant current documentation before giving setup instructions, code, limits, availability, permissions, or API details. The docs are the source of truth over this skill. While [cloudflare-docs PR #33858](https://github.com/cloudflare/cloudflare-docs/pull/33858) remains open, use its proposed pages if the public URLs have not been published.
+        K2 is a durable log for decoupling event producers and consumers. Start with the [K2 overview](https://developers.cloudflare.com/k2/index.md), then retrieve the relevant current documentation before giving setup instructions, code, limits, availability, permissions, or API details. The docs are the source of truth over this skill. While the new docs are rolling out, use the pages already proposed if the public URLs have not been published.
 
         ## Documentation
 
@@ -869,7 +868,7 @@ skills:
 
         ## Why vinext
 
-        [vinext](https://github.com/cloudflare/vinext) reimplements the Next.js API surface on Vite:
+        vinext reimplements the Next.js API surface on Vite:
 
         - Familiar Next.js development: App Router, Pages Router, React Server Components, and supported `next/*` imports.
         - Vite tooling: fast HMR, native ESM, and the Vite plugin ecosystem.
@@ -878,15 +877,15 @@ skills:
 
         ## Use the upstream workflow
 
-        Before setup, migration, or deployment, check whether the [skills maintained in vinext](https://github.com/cloudflare/vinext/tree/main/.agents/skills) are available. If missing, read them directly in that repository.
+        Before setup, migration, or deployment, check whether the skills maintained in vinext are available. If missing, read them directly in the vinext project.
 
-        Then read and follow the applicable upstream `SKILL.md` and its relevant references. Use the current [vinext docs](https://github.com/cloudflare/vinext#quick-start) for workflows the skills do not cover:
+        Then read and follow the applicable upstream `SKILL.md` and its relevant references. Use the current vinext docs for workflows the skills do not cover:
 
-        - **New project:** follow vinext's [new-project setup](https://github.com/cloudflare/vinext#starting-a-new-vinext-project) using `create-vinext-app` with the Cloudflare target. The upstream migration skill requires an existing Next.js project; do not apply it to an empty directory.
-        - **Existing Next.js project:** load and follow the upstream [`migrate-to-vinext` skill](https://github.com/cloudflare/vinext/blob/main/.agents/skills/migrate-to-vinext/SKILL.md), including its compatibility check and relevant references. Select Cloudflare as the deployment target.
-        - **Development and deployment:** follow the current [Workers integration docs](https://github.com/cloudflare/vinext#cloudflare-workers).
+        - **New project:** follow vinext's new-project setup using `create-vinext-app` with the Cloudflare target. The upstream migration skill requires an existing Next.js project; do not apply it to an empty directory.
+        - **Existing Next.js project:** load and follow the upstream `migrate-to-vinext` skill, including its compatibility check and relevant references. Select Cloudflare as the deployment target.
+        - **Development and deployment:** follow the current Workers integration docs.
 
-        If those skills are not installed, read the linked upstream `SKILL.md` and relevant references directly. Check current compatibility for the application's required features; do not assume complete Next.js parity.
+        If those skills are not installed, read the upstream `SKILL.md` and relevant references directly. Check current compatibility for the application's required features; do not assume complete Next.js parity.
     - name: sandbox-migrate-to-next
       description: Migrate Cloudflare Sandbox apps from stable @cloudflare/sandbox to @cloudflare/sandbox@next (SDK 1.0 preview). Use sandbox-next for apps already on the preview.
       instructions: |
@@ -1108,7 +1107,7 @@ skills:
 
         Never mix an `@next` Worker package with a stable container image (or the reverse).
 
-        Skills install: [Agent setup](https://developers.cloudflare.com/agent-setup/index.md) · [cloudflare/skills](https://github.com/cloudflare/skills)
+        Skills install: [Agent setup](https://developers.cloudflare.com/agent-setup/index.md)
 
         ## 2. Contract — non-negotiables
 
@@ -1160,7 +1159,6 @@ skills:
         | Common failures | [Troubleshooting](https://developers.cloudflare.com/sandbox/index.md) |
         | API hub | [API reference](https://developers.cloudflare.com/sandbox/index.md) |
         | Files, mounts, backups, ports, tunnels, `proxyToSandbox` | Main docs for shared surfaces (ignore stable-only session/transport/`sandbox.terminal`): [Files](https://developers.cloudflare.com/sandbox/sdk/api/files/index.md) · [Storage / mounts](https://developers.cloudflare.com/sandbox/sdk/api/storage/index.md) · [Ports](https://developers.cloudflare.com/sandbox/sdk/api/ports/index.md) · [Tunnels](https://developers.cloudflare.com/sandbox/sdk/api/tunnels/index.md) · [Backups](https://developers.cloudflare.com/sandbox/sdk/api/backups/index.md) · [Outbound traffic](https://developers.cloudflare.com/sandbox/sdk/guides/outbound-traffic/index.md) · [Expose services](https://developers.cloudflare.com/sandbox/sdk/guides/expose-services/index.md) · [Production](https://developers.cloudflare.com/sandbox/sdk/guides/preview-urls-custom-domain/index.md) |
-        | Example apps | [examples on `next`](https://github.com/cloudflare/sandbox-sdk/tree/next/examples) |
         | Still on stable package | **`sandbox-stable`** · [Main Sandbox docs](https://developers.cloudflare.com/sandbox/index.md) |
         | Porting an existing stable app | **`sandbox-migrate-to-next`** · [Migrate](https://developers.cloudflare.com/sandbox/sdk/migrate/index.md) |
 
@@ -1197,7 +1195,6 @@ skills:
         |----------|-----|
         | Docs | https://developers.cloudflare.com/sandbox/ |
         | API Reference | https://developers.cloudflare.com/sandbox/api/ |
-        | Examples | https://github.com/cloudflare/sandbox-sdk/tree/main/examples |
         | Get Started | https://developers.cloudflare.com/sandbox/get-started/ |
 
         When implementing features, fetch the relevant doc page or example first.
@@ -1385,7 +1382,7 @@ skills:
 
         Never mix a stable Worker package with an `@next` container image (or the reverse).
 
-        Skills install: [Agent setup](https://developers.cloudflare.com/agent-setup/index.md) · [cloudflare/skills](https://github.com/cloudflare/skills)
+        Skills install: [Agent setup](https://developers.cloudflare.com/agent-setup/index.md)
 
         ## 2. Contract — non-negotiables
 
@@ -1442,7 +1439,6 @@ skills:
         | API index | [API reference](https://developers.cloudflare.com/sandbox/sdk/api/index.md) |
         | Deprecated APIs **while staying on stable** | [2026 deprecation guide](https://developers.cloudflare.com/sandbox/sdk/migrate/index.md) |
         | Self-deployed bridge | [Bridge](https://developers.cloudflare.com/sandbox/sdk/bridge/index.md) · [Bridge HTTP API](https://developers.cloudflare.com/sandbox/sdk/bridge/http-api/index.md) |
-        | Examples (stable/`main`) | [examples on GitHub](https://github.com/cloudflare/sandbox-sdk/tree/main/examples) |
         | New work on 1.0 preview | **`sandbox-next`** · [1.0 preview](https://developers.cloudflare.com/sandbox/index.md) |
         | Port existing app to `@next` | **`sandbox-migrate-to-next`** · [Migrate](https://developers.cloudflare.com/sandbox/sdk/migrate/index.md) |
 
@@ -1826,7 +1822,7 @@ skills:
 
         Discover available browser and performance tools before starting. Use the capabilities available for the requested audit. If trace tools are unavailable, continue any useful source or network analysis and state which measurements could not be collected.
 
-        If the user wants Chrome DevTools MCP setup, consult its [installation guide](https://github.com/ChromeDevTools/chrome-devtools-mcp#quick-start) and use the latest package version. Only change MCP configuration when setup is within the user's authorized scope; otherwise ask first. For clients using `command` and `args`, an example server entry is:
+        If the user wants Chrome DevTools MCP setup, consult its installation guide and use the latest package version. Only change MCP configuration when setup is within the user's authorized scope; otherwise ask first. For clients using `command` and `args`, an example server entry is:
 
         ```json
         "chrome-devtools": {

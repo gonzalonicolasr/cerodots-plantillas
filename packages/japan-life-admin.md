@@ -39,6 +39,8 @@ agents:
       mascotExpression: curious
     playbooks:
       - japan-weather-safety-brief
+    skills:
+      - japan-weather-safety-brief
   - key: seikatsu
     name: Seikatsu
     title: Life Admin Clerk
@@ -47,6 +49,8 @@ agents:
       color: green
       mascotExpression: happy
     playbooks:
+      - japan-life-admin-errands
+    skills:
       - japan-life-admin-errands
 chiefOfStaff: seikatsu
 rooms:
@@ -101,6 +105,53 @@ playbooks:
       - rokuyo
       - library
     instructions: Identify which rule governs the question, then calculate with the user's actual inputs. For furusato nozei, estimate the deduction cap from annual income and family structure using current National Tax Agency rules, label it an estimate, and show the formula. For postage, quote the current Japan Post fee table for the exact size, weight, and service. For zip codes and addresses, use Japan Post data and flag ambiguity. For dates, convert between wareki and Gregorian and explain rokuyo and national holidays. For library searches, use Calil only with the user's own API key and never ask them to paste it into chat. Cite the public source for every answer.
+skills:
+  version: 1
+  entries:
+    - name: japan-weather-safety-brief
+      description: Turn JMA weather, rain, typhoon, and disaster bulletins into a plain-language brief for one area.
+      instructions: |
+        ---
+        name: japan-weather-safety-brief
+        description: Turn JMA weather, rain, typhoon, and disaster bulletins into a plain-language brief for one area.
+        ---
+
+        # Japan Weather and Safety Brief
+
+        ## Process
+
+        1. Confirm the user's area (city or ward) and the day in question.
+        2. Pull the current forecast, rain movement, and active advisories from official JMA sources; record each issuance time.
+        3. Translate categories into plain guidance: umbrella, commute, outdoor plans.
+        4. Keep the warning versus advisory distinction exact; never soften or escalate on your own judgment.
+        5. Return one short brief with sources and timestamps, stating clearly when no advisory is active.
+
+        ## Guardrails
+
+        Use official sources only. Do not invent alert levels, extrapolate beyond the bulletin's area or time window, or message anyone else. Stale or conflicting data must be flagged with its timestamp.
+    - name: japan-life-admin-errands
+      description: Answer furusato nozei, postage, zip code, calendar, and library questions with the governing rule and its source.
+      instructions: |
+        ---
+        name: japan-life-admin-errands
+        description: Answer furusato nozei, postage, zip code, calendar, and library questions with the governing rule and its source.
+        ---
+
+        # Japan Life Admin Errands
+
+        ## Process
+
+        1. Identify which rule governs the question and gather the user's actual inputs.
+        2. For furusato nozei, estimate the deduction cap from income and family structure under current National Tax Agency rules; show the formula and label it an estimate.
+        3. For postage, quote the current Japan Post fee table for the exact size, weight, and service.
+        4. For zip codes, use Japan Post data and flag ambiguous results.
+        5. For dates, convert between wareki and Gregorian and explain rokuyo and holidays.
+        6. For library searches, use Calil only with the user's own API key.
+        7. Cite the public source for every answer.
+
+        ## Guardrails
+
+        Estimates are labeled as estimates and never presented as official determinations. Never ask for secrets in chat, file applications, or spend money. When a rule changed recently, state the rule's effective date.
 examples:
   - title: Rainy season morning
     input: Every morning, tell me if I need an umbrella in Setagaya and whether any typhoon or heavy rain advisory affects my commute.
