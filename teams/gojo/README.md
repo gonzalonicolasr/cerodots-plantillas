@@ -1,0 +1,9 @@
+# Gojo
+
+A bot shared from CeroDots.
+
+## Bot
+
+- **Gojo**
+
+Add it in CeroDots with Import… and this folder's link. Routines arrive paused, and you connect your own apps.
